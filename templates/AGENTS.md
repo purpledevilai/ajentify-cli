@@ -130,6 +130,7 @@ An Agent is a conversational LLM with access to a set of tools.
 | `realtime_voice` | string | no | OpenAI Realtime API voice for realtime (voice) sessions. One of: `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`. |
 | `initialize_tool_id` | string | no | Tool to execute when a context is initialized. Same resolution rules as `tools`. |
 | `model_id` | string | no | LLM model identifier. Defaults to the org's default. |
+| `voice_model_id` | string | no | `model_id` is the messaging model, `voice_model_id` is the voice model, and leaving it out uses the platform default voice model. |
 
 Plus file-reference helper:
 

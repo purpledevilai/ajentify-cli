@@ -129,6 +129,7 @@ async function resolveAgent(
   if (agent.realtime_voice !== undefined) wire.realtime_voice = agent.realtime_voice;
   if (agent.initialize_tool_id !== undefined) wire.initialize_tool_id = agent.initialize_tool_id;
   if (agent.model_id !== undefined) wire.model_id = agent.model_id;
+  if (agent.voice_model_id !== undefined) wire.voice_model_id = agent.voice_model_id;
   return wire;
 }
 

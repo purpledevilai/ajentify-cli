@@ -43,6 +43,43 @@ describe("resolveManifest", () => {
     expect(agent).not.toHaveProperty("prompt_file");
   });
 
+  it("passes an agent's voice_model_id through to the wire object, and omits it when not set", async () => {
+    const manifest: ManifestOnDisk = {
+      agents: {
+        both: {
+          name: "Both",
+          description: "sets both models",
+          prompt: "hi",
+          model_id: "text-model",
+          voice_model_id: "voice-model",
+        },
+        cleared: {
+          name: "Cleared",
+          description: "explicit null",
+          prompt: "hi",
+          voice_model_id: null,
+        },
+        text_only: {
+          name: "Text only",
+          description: "no voice model",
+          prompt: "hi",
+          model_id: "text-model",
+        },
+      },
+    };
+    const wire = await resolveManifest(manifest, { baseDir: FIXTURES });
+
+    expect(wire.agents?.both?.model_id).toBe("text-model");
+    expect(wire.agents?.both?.voice_model_id).toBe("voice-model");
+
+    // An explicit null is sent as null, like the other nullable agent fields.
+    expect(wire.agents?.cleared).toHaveProperty("voice_model_id", null);
+
+    // Not set in the manifest: the key is absent, so the platform default voice model applies.
+    expect(wire.agents?.text_only?.model_id).toBe("text-model");
+    expect(wire.agents?.text_only).not.toHaveProperty("voice_model_id");
+  });
+
   it("rejects a tool that sets both code and code_file", async () => {
     const manifest: ManifestOnDisk = {
       tools: {
