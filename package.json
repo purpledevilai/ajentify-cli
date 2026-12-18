@@ -1,6 +1,6 @@
 {
   "name": "@ajentify/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "CLI and programmatic API for deploying Ajentify stages from a declarative ajentify.json manifest. Inlines prompt files, Python tool code, and Zod schemas so each resource can be authored in its own file.",
   "type": "module",
   "license": "MIT",
