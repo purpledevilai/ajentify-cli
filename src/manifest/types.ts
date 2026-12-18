@@ -79,6 +79,7 @@ export interface AgentWire {
   realtime_voice?: string | null;
   initialize_tool_id?: string | null;
   model_id?: string | null;
+  voice_model_id?: string | null;
 }
 
 export interface AgentOnDisk {
@@ -95,6 +96,7 @@ export interface AgentOnDisk {
   realtime_voice?: string | null;
   initialize_tool_id?: string | null;
   model_id?: string | null;
+  voice_model_id?: string | null;
 }
 
 // ---------- Top-level manifest ----------
